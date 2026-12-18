@@ -301,6 +301,10 @@ void rg_input_init(void)
     UPDATE_GLOBAL_MAP(keymap_gpio);
 #endif
 
+#ifdef RG_GAMEPAD_GB_MAP
+    gamepad_mapped |= RG_KEY_LEFT | RG_KEY_RIGHT | RG_KEY_START | RG_KEY_SELECT | RG_KEY_MENU;
+#endif
+
 #if defined(RG_GAMEPAD_I2C_MAP)
     RG_LOGI("Initializing I2C gamepad driver...");
     rg_i2c_init();
@@ -377,12 +381,68 @@ bool rg_input_key_is_present(rg_key_t mask)
     return (gamepad_mapped & mask) == mask;
 }
 
+#ifdef RG_GAMEPAD_GB_MAP
+static const rg_keymap_virt_t gb_keymap[] = RG_GAMEPAD_GB_MAP;
+
+// A chord takes precedence over its individual buttons until they are released.
+// If another button is added, evaluate the new combination, including Menu.
+static bool chord_is_releasing(uint32_t state, uint32_t *chord)
+{
+    if (state == 0)
+        *chord = 0;
+    if (state != *chord && (state & *chord) == state)
+        return true;
+    *chord = (state & (state - 1)) ? state : 0;
+    return false;
+}
+#endif
+
 uint32_t rg_input_read_gamepad(void)
 {
 #ifdef RG_TARGET_SDL2
     SDL_PumpEvents();
 #endif
-    return gamepad_state;
+    uint32_t state = gamepad_state;
+#ifdef RG_GAMEPAD_GB_MAP
+    static uint32_t ui_chord;
+    if (chord_is_releasing(state, &ui_chord))
+        return RG_KEY_NONE;
+    switch (state)
+    {
+    case RG_WORKSHOP_MENU_CHORD: return RG_KEY_MENU;
+    case RG_WORKSHOP_BUTTON_1 | RG_WORKSHOP_BUTTON_2: return RG_KEY_SELECT;
+    case RG_WORKSHOP_BUTTON_3 | RG_WORKSHOP_BUTTON_4: return RG_KEY_START;
+    case RG_WORKSHOP_BUTTON_1 | RG_WORKSHOP_BUTTON_3: return RG_KEY_LEFT;
+    case RG_WORKSHOP_BUTTON_2 | RG_WORKSHOP_BUTTON_3: return RG_KEY_RIGHT;
+    case RG_WORKSHOP_BUTTON_1:
+    case RG_WORKSHOP_BUTTON_2:
+    case RG_WORKSHOP_BUTTON_3:
+    case RG_WORKSHOP_BUTTON_4: return state;
+    default: return RG_KEY_NONE;
+    }
+#else
+    return state;
+#endif
+}
+
+uint32_t rg_input_read_gamepad_for_gb(void)
+{
+#ifdef RG_GAMEPAD_GB_MAP
+    static uint32_t game_chord;
+    uint32_t state = gamepad_state;
+    if (chord_is_releasing(state, &game_chord))
+        return RG_KEY_NONE;
+    if (state == RG_WORKSHOP_MENU_CHORD)
+        return RG_KEY_MENU;
+    for (size_t i = 0; i < RG_COUNT(gb_keymap); ++i)
+    {
+        if (state == gb_keymap[i].src)
+            return gb_keymap[i].key;
+    }
+    return RG_KEY_NONE;
+#else
+    return rg_input_read_gamepad();
+#endif
 }
 
 bool rg_input_key_is_pressed(rg_key_t mask)

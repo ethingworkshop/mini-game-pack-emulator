@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "author": "Jiwon Kwon",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-custom-board",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "chip-swift-lcd-20",
+      "id": "lcd",
+      "top": -12,
+      "left": -430,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "left",
+      "top": 6.2,
+      "left": 246,
+      "attrs": {
+        "color": "blue",
+        "key": "ArrowLeft",
+        "xray": "",
+        "bounce": "1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "right",
+      "top": 63.8,
+      "left": 246,
+      "attrs": {
+        "color": "yellow",
+        "key": "ArrowRight"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "buttonA",
+      "top": 121.4,
+      "left": 246,
+      "attrs": {
+        "color": "green",
+        "key": "Z"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "buttonB",
+      "top": 188.6,
+      "left": 246,
+      "attrs": {
+        "color": "red",
+        "key": "1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:3V3",
+      "lcd:V",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.1",
+      "lcd:G",
+      "black",
+      []
+    ],
+    [
+      "esp:17",
+      "lcd:SCL",
+      "purple",
+      []
+    ],
+    [
+      "esp:16",
+      "lcd:SDA",
+      "green",
+      []
+    ],
+    [
+      "esp:15",
+      "lcd:DC",
+      "blue",
+      []
+    ],
+    [
+      "esp:14",
+      "lcd:CS",
+      "orange",
+      []
+    ],
+    [
+      "esp:38",
+      "left:1.l",
+      "blue",
+      []
+    ],
+    [
+      "esp:39",
+      "right:1.l",
+      "blue",
+      []
+    ],
+    [
+      "esp:40",
+      "buttonA:1.l",
+      "green",
+      []
+    ],
+    [
+      "esp:41",
+      "buttonB:1.l",
+      "red",
+      []
+    ],
+    [
+      "esp:GND.2",
+      "left:2.r",
+      "black",
+      []
+    ],
+    [
+      "left:2.r",
+      "right:2.r",
+      "black",
+      []
+    ],
+    [
+      "right:2.r",
+      "buttonA:2.r",
+      "black",
+      []
+    ],
+    [
+      "buttonA:2.r",
+      "buttonB:2.r",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

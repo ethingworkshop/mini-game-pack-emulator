@@ -229,6 +229,9 @@ static void lcd_init(void)
     rg_usleep(10 * 1000);
 #endif
 
+#ifdef RG_SCREEN_INIT_FULL
+    RG_SCREEN_INIT_FULL();
+#else
     ILI9341_CMD(0x01);       // Reset
     rg_usleep(5 * 1000);     // Wait 5ms after reset
     ILI9341_CMD(0x3A, 0X55); // COLMOD (Pixel Format Set RGB565 65k)
@@ -245,6 +248,7 @@ static void lcd_init(void)
     ILI9341_CMD(0x11);    // Exit Sleep
     rg_usleep(10 * 1000); // Wait 10ms after sleep out
     ILI9341_CMD(0x29);    // Display on
+#endif
 }
 
 static void lcd_deinit(void)

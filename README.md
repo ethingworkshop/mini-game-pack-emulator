@@ -1,196 +1,41 @@
-# Table of contents
-- [Description](#description)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Issues](#issues)
-- [Development](#development)
-- [Acknowledgements](#acknowledgements)
-- [License](#license)
+# 미니 게임 팩 워크숍
 
-# Description
-Retro-Go is a firmware to play retro games on ESP32-based devices (officially supported are
-ODROID-GO and MRGC-G32, check [this list for other devices](components/retro-go/README.md)).
-The project consists of a launcher and half a dozen applications that have been heavily
-optimized to reduce their cpu, memory, and flash needs without reducing compatibility!
+GB Studio에서 만든 게임을 미니 게임 팩 게임기에 넣는 저장소입니다. GB Studio에서 ROM을 내보내고, 이 저장소에서 ROM과 Retro-Go를 하나의 이미지로 만든 뒤, USB로 ESP32-S3에 기록합니다.
 
-### Supported systems:
-- Nintendo: **NES, SNES (slow), Gameboy, Gameboy Color, Game & Watch**
-- Sega: **SG-1000, Master System, Mega Drive / Genesis, Game Gear**
-- Coleco: **Colecovision**
-- NEC: **PC Engine**
-- Atari: **Lynx**
-- Others: **DOOM** (including mods!)
+## 내 게임을 게임기에 넣기
 
-### Retro-Go features:
-- In-game menu
-- Favorites and recently played
-- GB color palettes, RTC adjust and save
-- NES color palettes, PAL roms, NSF support
-- More emulators and applications
-- Scaling and filtering options
-- Better performance and compatibility
-- Turbo Speed/Fast forward
-- Customizable launcher
-- Cover art and save state previews
-- Multiple save slots per game
-- Wifi file manager
-- And more!
+1. 수업에서 받은 ZIP을 풉니다. GitHub에서 받는 경우 **Code → Download ZIP**을 선택합니다.
+2. [설치 안내](docs/installation.md)에 따라 **ESP-IDF v5.3.6**을 준비하고, 활성화된 터미널에서 압축을 푼 폴더로 이동합니다.
+3. GB Studio에서 **Export → Export ROM**을 선택합니다. 기본 출력은 프로젝트 폴더의 `build/rom/game.gb`입니다. [GB Studio 내보내기 문서](https://www.gbstudio.dev/docs/build/)
+4. ROM을 빌드합니다. 아래 명령의 경로는 실제 ROM 경로로 바꾸고, 공백이 있는 경로는 따옴표로 감쌉니다.
 
-### Screenshots
-![Preview](assets/retro-go-preview.jpg)
+   ```text
+   python tools/workshop.py doctor
+   python tools/workshop.py build "path/to/my-game.gb"
+   ```
 
+5. 게임기를 USB 데이터 케이블로 연결하고, 아래의 `COM3`을 연결된 포트로 바꿉니다. macOS의 포트 예시는 `/dev/cu.usbserial-110`입니다. 이미지 이름은 빌드 완료 메시지에서 확인합니다. **이미지를 기록하면 기기의 기존 게임, 저장 데이터와 설정이 덮어써집니다.**
 
-# Installation
+   ```text
+   python tools/workshop.py flash "build/workshop/my-game-mini-game-pack.img" --port COM3
+   ```
 
-### ODROID-GO
-  1. Download `retro-go_1.x_odroid-go.fw` from the [release page](https://github.com/ducalex/retro-go/releases/) and copy it to `/odroid/firmware` on your sdcard.
-  2. Power up the device while holding down B.
-  3. Select retro-go in the files list and flash it.
+6. 기록이 끝나고 게임기가 재시작하면 목록에서 게임을 선택하고 **3번 버튼(확인)**을 누릅니다. 게임 메뉴가 뜨면 새 게임을 선택합니다.
 
-### MyRetroGameCase G32 (GBC)
-  1. Download `retro-go_1.x_mrgc-g32.fw` from the [release page](https://github.com/ducalex/retro-go/releases/) and copy it to `/espgbc/firmware` on your sdcard.
-  2. Power up the device while holding down MENU (the volume knob).
-  3. Select retro-go in the files list and flash it.
+[로컬 실습 체크리스트](docs/local-checklist.md) · [자세한 빌드·업로드 안내](docs/installing-games.md) · [오류 해결 및 복구](docs/troubleshooting.md) · [펌웨어 수정 안내](docs/modifying-firmware.md)
 
-### Other devices
-  1. Download the .img for your device from the [release page](https://github.com/ducalex/retro-go/releases/).
-  2. Connect your device to a computer with a USB cable.
-  3. Flash the image with esptool:
-     - [Command line](https://github.com/espressif/esptool/releases/): Run `esptool.py write_flash --flash_size detect 0x0 retro-go_*.img`
-     - [Web version](https://espressif.github.io/esptool-js/): Connect your device, click Erase Flash, then select your .img file and set address to 0x0, finally click Program)
+## AI에게 도움 받기
 
-Your particular device may require extra steps (like holding a button during power up) or different esptool flags or a special cable. If the above steps fail, you might need to ask the manufacturer for instructions on how to flash new firmware!
+AI 도구에 저장소 폴더를 열 수 있다면 `skills/mini-game-pack/SKILL.md`를 읽어 달라고 요청합니다. 채팅에서만 쓰는 AI에는 [SKILL.md](skills/mini-game-pack/SKILL.md)와 현재 단계의 안내 문서 또는 오류 메시지를 첨부합니다.
 
-If your device is not already supported or if a prebuilt version isn't available for it you can check the [development section](#Development) for more information on how to build for your device.
+> 이 저장소의 `skills/mini-game-pack/SKILL.md`를 읽고, 내 컴퓨터에서 빌드 환경을 확인해 줘. 필요한 도구를 설치하고, 내 GB Studio ROM으로 업로드할 이미지를 만들어 줘. 내가 직접 해야 하는 단계는 한국어로 알려 줘.
 
+업로드 오류를 질문할 때는 운영체제, 마지막으로 성공한 단계, 실행한 명령, 오류 메시지를 함께 알려주세요. 기기 연결과 화면 확인은 [게임 빌드·업로드 안내](docs/installing-games.md)를 참고하세요.
 
-# Usage
+## 워크숍 참고 자료
 
-## Game covers / artwork
-Game covers should be placed in the `romart` folder at the base of your sd card. You can obtain a pre-made pack [here](https://github.com/ducalex/retro-go-covers). Retro-Go is also compatible with the older Go-Play romart pack.
+- [GB Studio 게임에 한글 대화 넣기](docs/gb-studio-glyph-text.md)
+- [보드 준비와 테스트 기록](prepare.md)
+- [워크숍 저장소](https://github.com/ethingworkshop/mini-game-pack-emulator)
 
-You can add missing cover art by creating a PNG image (160x168, 8bit). Two naming schemes are supported:
-- Filename-based: `/romart/nes/Super Mario.png` (notice the rom extension is *not* included)
-- CRC32-based: `/romart/nes/A/ABCDE123.png` where `nes` is the same as the rom folder, and `ABCDE123` is the CRC32 of the game (press A -> Properties in the launcher to find it), and `A` is the first character of the CRC32
-
-_Note: CRC32-based, which is what is used in the pre-made pack, is much slower than name-based! This type is useful because filenames vary greatly despite having identical CRCs, but if you generate your own art I suggest you use filename-based format and delete all CRC-based art from your SD Card to improve responsiveness._
-
-
-## BIOS files
-Some emulators support loading a BIOS. The files should be placed as follows:
-- GB: `/retro-go/bios/gb_bios.bin`
-- GBC: `/retro-go/bios/gbc_bios.bin`
-- FDS: `/retro-go/bios/fds_bios.bin`
-- MSX: In folder `/retro-go/bios/msx/` put: `MSX.ROM` `MSX2.ROM` `MSX2EXT.ROM` `MSX2P.ROM` `MSX2PEXT.ROM` `FMPAC.ROM` `DISK.ROM` `MSXDOS2.ROM` `PAINTER.ROM` `KANJI.ROM`
-
-
-## Game & Watch
-The roms must be packed with [LCD-Game-Shrinker](https://github.com/bzhxx/LCD-Game-Shrinker) and a tutorial can be [found here](https://gist.github.com/DNA64/16fed499d6bd4664b78b4c0a9638e4ef).
-
-
-## Wifi
-To use wifi you will need to create a `/retro-go/config/wifi.json` config file. You can define up to 4 different networks, then selectable in the menu. Its content should look like this:
-
-````json
-{
-  "ssid0": "my-network",
-  "password0": "my-password",
-  "ssid1": "my-other-network",
-  "password1": "my-password",
-  "ssid2": "my-third-network",
-  "password2": "my-password",
-  "ssid3": "my-last-network",
-  "password3": "my-password"
-}
-````
-
-### Time synchronization
-Time synchronization happens in the launcher immediately after a successful connection to the network.
-This is done via NTP by contacting `pool.ntp.org` and cannot be disabled at this time.
-Timezone can be configured in the launcher's options menu.
-
-### File manager
-You can find the IP of your device in the *about* menu of retro-go. Then on your PC navigate to
-http://192.168.x.x/ to access the file manager.
-
-
-## External DAC (headphones)
-
-Retro-Go supports [the external DAC mod for the ODROID-GO](https://github.com/backofficeshow/odroid-go-audio-hat)
-which allows high quality audio through headphones. You can switch to it in the menu `Audio Out: Ext DAC`.
-
-<details>
-  <summary>Pinout</summary>
-
-  | GO PIN | PCM5102A PIN |
-  |--------|---------|
-  | 1 | GND |
-  | 2 | - |
-  | 3 | LCK |
-  | 4 | DIN |
-  | 5 | BCK |
-  | 6 | VIN |
-  | 7 | - |
-  | 8 | - |
-  | 9 | - |
-  | 10 | - |
-</details>
-
-
-# Issues
-
-### Black screen / Boot loops
-Retro-Go typically detects and resolves application crashes and freezes automatically. However, if you do
-get stuck in a boot loop, you can hold `DOWN` while powering up the device to return to the launcher.
-
-### Sound quality
-The volume isn't correctly attenuated on the GO, resulting in upper volume levels that are too loud and
-lower levels that are distorted due to DAC resolution. A quick way to improve the audio is to cut one
-of the speaker wire and add a `33 Ohm (or thereabout)` resistor in series. Soldering is better but not
-required, twisting the wires tightly will work just fine.
-[A more involved solution can be seen here.](https://wiki.odroid.com/odroid_go/silent_volume)
-Alternatively you can use the headphones DAC mod mentioned earlier in this document.
-
-### Game Boy SRAM *(aka Save/Battery/Backup RAM)*
-In Retro-Go, save states will provide you with the best and most reliable save experience. That being said, please
-read on if you need or want SRAM saves. The SRAM format is compatible with VisualBoyAdvance so it may be used to
-import or export saves.
-
-You can configure automatic SRAM saving in the options menu. A longer delay will reduce stuttering at the cost
-of losing data when powering down too quickly. Also note that when *resuming* a game, Retro-Go will give priority
-to a save state if present.
-
-### ZIP files
-Most Retro-Go applications now support ZIP files. ZIP archives should contain only one ROM file and nothing else. ZIP support also depends on available memory and larger ROMs may fail to load on some devices unfortunately.
-
-
-# Development
-If you wish to build or modify Retro-Go, you can find help in the following documents:
-
-- Build instructions in [BUILDING.md](BUILDING.md)
-- Theming instructions [THEMING.md](THEMING.md)
-- Porting instructions in [PORTING.md](PORTING.md)
-- Translating instructions in [LOCALIZATION.md](LOCALIZATION.md)
-
-
-# Acknowledgements
-- The NES/GBC/SMS emulators and base library were originally from the "Triforce" fork of the [official Go-Play firmware](https://github.com/othercrashoverride/go-play) by crashoverride, Nemo1984, and many others.
-- The design of the launcher was originally inspired/copied from [pelle7's go-emu](https://github.com/pelle7/odroid-go-emu-launcher).
-- PCE-GO is a fork of [HuExpress](https://github.com/kallisti5/huexpress) and [pelle7's port](https://github.com/pelle7/odroid-go-pcengine-huexpress/) was used as reference.
-- The Lynx emulator is a port of [libretro-handy](https://github.com/libretro/libretro-handy).
-- The SNES emulator is a port of [Snes9x 2005](https://github.com/libretro/snes9x2005).
-- The DOOM engine is a port of [PrBoom 2.5.0](http://prboom.sourceforge.net/).
-- The Genesis emulator is a port of [Gwenesis](https://github.com/bzhxx/gwenesis/) by bzhxx.
-- The Game & Watch emulator is a port of [lcd-game-emulator](https://github.com/bzhxx/lcd-game-emulator) by bzhxx.
-- The MSX emulator is a port of [fMSX](https://fms.komkon.org/fMSX/) by Marat Fayzullin.
-- PNG support is provided by [lodepng](https://github.com/lvandeve/lodepng/).
-- PCE cover art is from [Christian_Haitian](https://github.com/christianhaitian).
-- Some icons from [Rokey](https://iconarchive.com/show/seed-icons-by-rokey.html).
-- Background images from [es-theme-gbz35](https://github.com/rxbrad/es-theme-gbz35).
-- Special thanks to [RGHandhelds](https://www.rghandhelds.com/) and [MyRetroGamecase](https://www.myretrogamecase.com/) for sending me a [G32](https://www.myretrogamecase.com/products/game-mini-g32-esp32-retro-gaming-console-1) device.
-- The [ODROID-GO](https://forum.odroid.com/viewtopic.php?f=159&t=37599) community for encouraging the development of retro-go!
-
-# License
-Everything in this project is licensed under the [GPLv2 license](COPYING) with the exception of the following components:
-- fmsx/components/fmsx (MSX Emulator, custom non-commercial license)
-- handy-go/components/handy (Lynx emulator, zlib)
+이 프로젝트는 Retro-Go를 기반으로 합니다. 원본의 프로젝트 설명과 크레딧은 [Retro-Go 원본 README](README.upstream.md), 배포 조건은 [라이선스](COPYING)를 참고하세요.

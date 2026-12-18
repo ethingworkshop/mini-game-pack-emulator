@@ -1,0 +1,6 @@
+{
+  "name": "SWIFT-LCD-20",
+  "author": "Jiwon Kwon",
+  "pins": ["G", "V", "SCL", "SDA", "DC", "CS"],
+  "display": { "width": 320, "height": 240 }
+}

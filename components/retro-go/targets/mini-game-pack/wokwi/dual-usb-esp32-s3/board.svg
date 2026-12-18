@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28mm" height="52mm" viewBox="0 0 28 52">
+  <title>Dual-USB ESP32-S3 workshop board</title>
+  <rect x="0" y="0" width="28" height="50" rx="1" fill="#182326" />
+  <rect x="7.5" y="0.8" width="13" height="6.2" rx="0.4" fill="#263537" />
+  <path stroke-width="0.45" d="M8.5 5.8V2.1h2v2h2v-2h2v2h2v-2h2v3.7h1.4" fill="none" stroke="#c9a964" />
+  <rect stroke-width="0.15" x="9.6" y="10.3" width="8.8" height="8.8" rx="0.4" fill="#33383b" stroke="#839094" />
+  <text text-anchor="middle" font-family="sans-serif" font-size="1.35" x="14" y="15.1" fill="#f2f6f6">ESP32-S3</text>
+  <rect x="4.6" y="24.8" width="3" height="3.4" rx="0.3" fill="#a1aeb0" />
+  <circle cx="6.1" cy="26.5" r="0.9" fill="#343d40" />
+  <text text-anchor="middle" font-family="sans-serif" font-size="1" x="6.1" y="29.65" fill="#f2f6f6">BOOT</text>
+  <rect x="20.4" y="24.8" width="3" height="3.4" rx="0.3" fill="#a1aeb0" />
+  <circle cx="21.9" cy="26.5" r="0.9" fill="#343d40" />
+  <text text-anchor="middle" font-family="sans-serif" font-size="1" x="21.9" y="29.65" fill="#f2f6f6">RST</text>
+  <rect x="9" y="23" width="3.8" height="3.8" rx="0.25" fill="#303b3e" />
+  <rect x="18" y="23" width="3.8" height="3.8" rx="0.25" fill="#303b3e" />
+  <rect x="4.5" y="44.7" width="8" height="7.3" rx="1.1" fill="#aeb9bb" />
+  <rect x="5.2" y="50.2" width="6.6" height="1.2" rx="0.6" fill="#344044" />
+  <rect x="15.5" y="44.7" width="8" height="7.3" rx="1.1" fill="#aeb9bb" />
+  <rect x="16.2" y="50.2" width="6.6" height="1.2" rx="0.6" fill="#344044" />
+  <circle cx="1.3" cy="2.2" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="2.2" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="2.6" fill="#edf1f1">G</text>
+  <circle cx="1.3" cy="4.74" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="4.74" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="5.14" fill="#edf1f1">1</text>
+  <circle cx="1.3" cy="7.28" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="7.28" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="7.68" fill="#edf1f1">2</text>
+  <circle cx="1.3" cy="9.82" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="9.82" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="10.22" fill="#edf1f1">3</text>
+  <circle cx="1.3" cy="12.36" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="12.36" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="12.76" fill="#edf1f1">4</text>
+  <circle cx="1.3" cy="14.9" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="14.9" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="15.3" fill="#edf1f1">5</text>
+  <circle cx="1.3" cy="17.44" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="17.44" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="17.84" fill="#edf1f1">6</text>
+  <circle cx="1.3" cy="19.98" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="19.98" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="20.38" fill="#edf1f1">7</text>
+  <circle cx="1.3" cy="22.52" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="22.52" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="22.92" fill="#edf1f1">8</text>
+  <circle cx="1.3" cy="25.06" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="25.06" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="25.46" fill="#edf1f1">9</text>
+  <circle cx="1.3" cy="27.6" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="27.6" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="28.0" fill="#edf1f1">10</text>
+  <circle cx="1.3" cy="30.14" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="30.14" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="30.54" fill="#edf1f1">11</text>
+  <circle cx="1.3" cy="32.68" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="32.68" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="33.08" fill="#edf1f1">12</text>
+  <circle cx="1.3" cy="35.22" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="35.22" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="35.62" fill="#edf1f1">13</text>
+  <circle cx="1.3" cy="37.76" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="37.76" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="38.16" fill="#edf1f1">14</text>
+  <circle cx="1.3" cy="40.3" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="40.3" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="40.7" fill="#edf1f1">15</text>
+  <circle cx="1.3" cy="42.84" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="42.84" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="43.24" fill="#edf1f1">16</text>
+  <circle cx="1.3" cy="45.38" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="45.38" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="45.78" fill="#edf1f1">17</text>
+  <circle cx="1.3" cy="47.92" r="0.85" fill="#c9a964" />
+  <circle cx="1.3" cy="47.92" r="0.48" fill="#303b3e" />
+  <text text-anchor="start" font-family="sans-serif" font-size="1.15" x="2.8" y="48.32" fill="#edf1f1">18</text>
+  <circle cx="26.7" cy="2.2" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="2.2" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="2.6" fill="#edf1f1">0</text>
+  <circle cx="26.7" cy="4.74" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="4.74" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="5.14" fill="#edf1f1">EN</text>
+  <circle cx="26.7" cy="7.28" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="7.28" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="7.68" fill="#edf1f1">46</text>
+  <circle cx="26.7" cy="9.82" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="9.82" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="10.22" fill="#edf1f1">45</text>
+  <circle cx="26.7" cy="12.36" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="12.36" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="12.76" fill="#edf1f1">R</text>
+  <circle cx="26.7" cy="14.9" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="14.9" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="15.3" fill="#edf1f1">T</text>
+  <circle cx="26.7" cy="17.44" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="17.44" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="17.84" fill="#edf1f1">42</text>
+  <circle cx="26.7" cy="19.98" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="19.98" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="20.38" fill="#edf1f1">41</text>
+  <circle cx="26.7" cy="22.52" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="22.52" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="22.92" fill="#edf1f1">40</text>
+  <circle cx="26.7" cy="25.06" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="25.06" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="25.46" fill="#edf1f1">39</text>
+  <circle cx="26.7" cy="27.6" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="27.6" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="28.0" fill="#edf1f1">38</text>
+  <circle cx="26.7" cy="30.14" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="30.14" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="30.54" fill="#edf1f1">37</text>
+  <circle cx="26.7" cy="32.68" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="32.68" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="33.08" fill="#edf1f1">36</text>
+  <circle cx="26.7" cy="35.22" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="35.22" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="35.62" fill="#edf1f1">35</text>
+  <circle cx="26.7" cy="37.76" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="37.76" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="38.16" fill="#edf1f1">47</text>
+  <circle cx="26.7" cy="40.3" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="40.3" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="40.7" fill="#edf1f1">48</text>
+  <circle cx="26.7" cy="42.84" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="42.84" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="43.24" fill="#edf1f1">3V3</text>
+  <circle cx="26.7" cy="45.38" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="45.38" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="45.78" fill="#edf1f1">5V</text>
+  <circle cx="26.7" cy="47.92" r="0.85" fill="#c9a964" />
+  <circle cx="26.7" cy="47.92" r="0.48" fill="#303b3e" />
+  <text text-anchor="end" font-family="sans-serif" font-size="1.15" x="25.2" y="48.32" fill="#edf1f1">G</text>
+</svg>

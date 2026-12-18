@@ -317,10 +317,12 @@ void gbc_main(void)
 
     while (true)
     {
-        joystick = rg_input_read_gamepad();
+        joystick = rg_input_read_gamepad_for_gb();
 
         if (joystick & (RG_KEY_MENU|RG_KEY_OPTION))
         {
+            gnuboy_set_pad(0);
+            joystick_old = 0;
             if (joystick & RG_KEY_MENU)
             {
                 if (gnuboy_sram_dirty()) // save in case the user quits

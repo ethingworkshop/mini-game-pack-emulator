@@ -189,6 +189,18 @@ static rg_gui_event_t prebuild_cache_cb(rg_gui_option_t *option, rg_gui_event_t 
     return RG_DIALOG_VOID;
 }
 
+#ifdef RG_LAUNCHER_START_IN_GAME_LIST
+static int find_game_rom(const rg_scandir_t *entry, void *arg)
+{
+    if (entry->is_file && rg_extension_match(entry->basename, "gb gbc"))
+    {
+        *(bool *)arg = true;
+        return RG_SCANDIR_STOP;
+    }
+    return RG_SCANDIR_CONTINUE;
+}
+#endif
+
 static void retro_loop(void)
 {
     tab_t *tab = NULL;
@@ -204,6 +216,22 @@ static void retro_loop(void)
     applications_init();
     bookmarks_init();
     // browser_init();
+
+#ifdef RG_LAUNCHER_START_IN_GAME_LIST
+    // Open the list for the game bundled in this board's flash image.
+    bool has_gbc_rom = false;
+    rg_storage_scandir(RG_BASE_PATH_ROMS "/gbc", find_game_rom, &has_gbc_rom, 0);
+    const char *game_tab = has_gbc_rom ? "gbc" : "gb";
+    for (int i = 0; i < gui.tabs_count; ++i)
+    {
+        if (strcmp(gui.tabs[i]->name, game_tab) == 0)
+        {
+            gui.selected_tab = i;
+            gui.browse = true;
+            break;
+        }
+    }
+#endif
 
 #ifdef RG_ENABLE_NETWORKING
     rg_network_init();
